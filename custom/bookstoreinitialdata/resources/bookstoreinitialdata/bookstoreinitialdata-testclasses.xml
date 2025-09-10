@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testclasses><bookstoreinitialdata><testclass>com.bookstore.initialdata.service.impl.DefaultBookstoreinitialdataServiceIntegrationTest</testclass><testclass>com.bookstore.initialdata.jalo.BookstoreinitialdataTest</testclass></bookstoreinitialdata></testclasses>

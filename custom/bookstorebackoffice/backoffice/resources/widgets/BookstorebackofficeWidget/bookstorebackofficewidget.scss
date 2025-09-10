@@ -1,0 +1,13 @@
+@charset "utf-8";
+@import "./support/bookstorebackofficewidget-variables.scss";
+
+.yw-labelstyle
+{
+	color: $bookstorebackoffice-label-text-color;
+}
+
+.bookstorebackoffice-container {
+	background: $bookstorebackoffice-container-background;
+	font-family: $bookstorebackoffice-container-font-family;
+	font-size: $bookstorebackoffice-container-font-size;
+}

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testclasses><bookstorefacades><testclass>com.bookstore.facades.service.impl.DefaultBookstorefacadesServiceIntegrationTest</testclass><testclass>com.bookstore.facades.jalo.BookstorefacadesTest</testclass></bookstorefacades></testclasses>
