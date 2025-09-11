@@ -1,7 +1,7 @@
 /*
  * ----------------------------------------------------------------
  * --- WARNING: THIS FILE IS GENERATED AND WILL BE OVERWRITTEN! ---
- * --- Generated at Sep 8, 2025, 7:11:05 PM                     ---
+ * --- Generated at Sep 11, 2025, 5:57:42 PM                    ---
  * ----------------------------------------------------------------
  */
 package com.bookstore.core.constants;
@@ -14,6 +14,31 @@ package com.bookstore.core.constants;
 public class GeneratedBookstorecoreConstants
 {
 	public static final String EXTENSIONNAME = "bookstorecore";
+	public static class TC
+	{
+		public static final String AUTHOR = "Author".intern();
+		public static final String BOOK = "Book".intern();
+		public static final String BOOKGENRE = "BookGenre".intern();
+	}
+	public static class Attributes
+	{
+		// no constants defined.
+	}
+	public static class Enumerations
+	{
+		public static class BookGenre
+		{
+			public static final String FICTION = "fiction".intern();
+			public static final String NONFICTION = "nonfiction".intern();
+			public static final String SCIENCE = "science".intern();
+			public static final String HISTORY = "history".intern();
+			public static final String FANTASY = "fantasy".intern();
+		}
+	}
+	public static class Relations
+	{
+		public static final String AUTHOR2BOOKS = "Author2Books".intern();
+	}
 	
 	protected GeneratedBookstorecoreConstants()
 	{
