@@ -1,18 +1,26 @@
 /*
  * ----------------------------------------------------------------
  * --- WARNING: THIS FILE IS GENERATED AND WILL BE OVERWRITTEN! ---
- * --- Generated at Sep 8, 2025, 7:11:05 PM                     ---
+ * --- Generated at Sep 15, 2025, 3:45:04 PM                    ---
  * ----------------------------------------------------------------
  */
 package com.bookstore.core.jalo;
 
 import com.bookstore.core.constants.BookstorecoreConstants;
+import com.bookstore.core.jalo.Author;
+import com.bookstore.core.jalo.AuthorBooksViewCount;
+import com.bookstore.core.jalo.Book;
 import de.hybris.platform.directpersistence.annotation.SLDSafe;
 import de.hybris.platform.jalo.Item;
 import de.hybris.platform.jalo.Item.AttributeMode;
+import de.hybris.platform.jalo.JaloBusinessException;
 import de.hybris.platform.jalo.JaloSession;
+import de.hybris.platform.jalo.JaloSystemException;
+import de.hybris.platform.jalo.SessionContext;
 import de.hybris.platform.jalo.extension.Extension;
 import de.hybris.platform.jalo.extension.ExtensionManager;
+import de.hybris.platform.jalo.type.ComposedType;
+import de.hybris.platform.jalo.type.JaloGenericCreationException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,6 +47,84 @@ public class BookstorecoreManager extends Extension
 			ret.putAll(attr);
 		}
 		return ret;
+	}
+	
+	public Author createAuthor(final SessionContext ctx, final Map attributeValues)
+	{
+		try
+		{
+			ComposedType type = getTenant().getJaloConnection().getTypeManager().getComposedType("Author");
+			return (Author)type.newInstance( ctx, attributeValues );
+		}
+		catch( JaloGenericCreationException e)
+		{
+			final Throwable cause = e.getCause();
+			throw (cause instanceof RuntimeException ?
+			(RuntimeException)cause
+			:
+			new JaloSystemException( cause, cause.getMessage(), e.getErrorCode() ) );
+		}
+		catch( JaloBusinessException e )
+		{
+			throw new JaloSystemException( e ,"error creating Author : "+e.getMessage(), 0 );
+		}
+	}
+	
+	public Author createAuthor(final Map attributeValues)
+	{
+		return createAuthor( getSession().getSessionContext(), attributeValues );
+	}
+	
+	public AuthorBooksViewCount createAuthorBooksViewCount(final SessionContext ctx, final Map attributeValues)
+	{
+		try
+		{
+			ComposedType type = getTenant().getJaloConnection().getTypeManager().getComposedType("AuthorBooksViewCount");
+			return (AuthorBooksViewCount)type.newInstance( ctx, attributeValues );
+		}
+		catch( JaloGenericCreationException e)
+		{
+			final Throwable cause = e.getCause();
+			throw (cause instanceof RuntimeException ?
+			(RuntimeException)cause
+			:
+			new JaloSystemException( cause, cause.getMessage(), e.getErrorCode() ) );
+		}
+		catch( JaloBusinessException e )
+		{
+			throw new JaloSystemException( e ,"error creating AuthorBooksViewCount : "+e.getMessage(), 0 );
+		}
+	}
+	
+	public AuthorBooksViewCount createAuthorBooksViewCount(final Map attributeValues)
+	{
+		return createAuthorBooksViewCount( getSession().getSessionContext(), attributeValues );
+	}
+	
+	public Book createBook(final SessionContext ctx, final Map attributeValues)
+	{
+		try
+		{
+			ComposedType type = getTenant().getJaloConnection().getTypeManager().getComposedType("Book");
+			return (Book)type.newInstance( ctx, attributeValues );
+		}
+		catch( JaloGenericCreationException e)
+		{
+			final Throwable cause = e.getCause();
+			throw (cause instanceof RuntimeException ?
+			(RuntimeException)cause
+			:
+			new JaloSystemException( cause, cause.getMessage(), e.getErrorCode() ) );
+		}
+		catch( JaloBusinessException e )
+		{
+			throw new JaloSystemException( e ,"error creating Book : "+e.getMessage(), 0 );
+		}
+	}
+	
+	public Book createBook(final Map attributeValues)
+	{
+		return createBook( getSession().getSessionContext(), attributeValues );
 	}
 	
 	public static final BookstorecoreManager getInstance()

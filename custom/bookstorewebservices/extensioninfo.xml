@@ -10,6 +10,8 @@
         <requires-extension name="commercewebservicescommons"/>
         		
         <requires-extension name="ordermanagementfacades"/>
+
+        <requires-extension name="bookstorecore"/>
         		
         <coremodule generated="true" manager="de.hybris.platform.jalo.extension.GenericManager" packageroot="com.bookstore.webservices"/>
         		
