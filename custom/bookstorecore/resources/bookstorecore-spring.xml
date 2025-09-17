@@ -82,5 +82,18 @@
         <property name="mediaService" ref="mediaService"/>
         <property name="flexibleSearchService" ref="flexibleSearchService"/>
     </bean>
-			
+
+    <!-- register AuthorBooksViewedEventListener -->
+    <bean id="authorBooksViewedEventListener" class="com.bookstore.core.event.AuthorBooksViewedEventListener">
+        <property name="modelService" ref="modelService"/>
+        <property name="flexibleSearchService" ref="flexibleSearchService"/>
+    </bean>
+
+    <bean id="popularAuthorsJob" class="com.bookstore.core.cronjob.PopularAuthorsJob">
+        <property name="flexibleSearchService" ref="flexibleSearchService"/>
+        <property name="modelService" ref="modelService"/>
+    </bean>
+
+    
+
 </beans>

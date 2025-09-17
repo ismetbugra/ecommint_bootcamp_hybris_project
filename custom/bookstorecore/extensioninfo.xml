@@ -13,10 +13,14 @@
                  
       
         <!-- <requires-extension name="cms"/> -->
-                 
-      
 
-      
+        <requires-extension name="processing"/>
+        <requires-extension name="core"/>
+
+
+
+
+
         <coremodule generated="true" manager="com.bookstore.core.jalo.BookstorecoreManager" packageroot="com.bookstore.core"/>
               
         <webmodule jspcompile="false" webroot="/bookstorecore"/>

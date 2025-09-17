@@ -1,40 +1,123 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<!--
- Copyright (c) 2021 SAP SE or an SAP affiliate company. All rights reserved.
--->
-<!--
-	ATTENTION: This is just an example file. You have to edit it according to your needs.
--->
+<?xml version="1.0" encoding="UTF-8"?>
+<items xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="items.xsd">
 
-<items 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-			xsi:noNamespaceSchemaLocation="items.xsd">
+    <!-- ENUMS -->
+    <enumtypes>
+        <enumtype code="BookGenre" autocreate="true" generate="true" dynamic="false">
+            <value code="fiction"/>
+            <value code="nonfiction"/>
+            <value code="science"/>
+            <value code="history"/>
+            <value code="fantasy"/>
+        </enumtype>
+    </enumtypes>
 
-	<itemtypes>
-<!--
-		<itemtype generate="true"
-		   code="MyProduct"
-		   jaloclass="com.bookstore.core.jalo.MyProduct"
-		   extends="Product"
-		   autocreate="true"
-	   >
-			<attributes>
-				<attribute qualifier="myExampleInitialStringField" type="java.lang.String">
-					<description>My Example Initial String Value</description>
-					<modifiers initial="true"/>
-					<persistence type="property"/>
-				</attribute>
+    <!-- RELATIONS -->
+    <relations>
+        <relation code="Author2Books" autocreate="true" generate="false" localized="false">
+            <sourceElement qualifier="author" type="Author" cardinality="one">
+                <modifiers read="true" write="true" search="true" optional="false"/>
+            </sourceElement>
+            <targetElement qualifier="books" type="Book" collectiontype="list" cardinality="many">
+                <modifiers read="true" write="true" search="true" optional="true"/>
+            </targetElement>
+        </relation>
+    </relations>
 
-				<attribute qualifier="myExampleBooleanField" type="java.lang.Boolean">
-					<description>Example Initial Boolean Field</description>
-               <persistence type="property"/>
-				</attribute>
+    <!-- ITEM TYPES -->
+    <itemtypes>
+        <!-- Author Item -->
+        <itemtype generate="true" code="Author" autocreate="true">
+            <deployment table="Authors" typecode="30002"/>
+            <attributes>
+                <attribute qualifier="name" type="java.lang.String">
+                    <description>Name of the author</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="biography" type="java.lang.String">
+                    <description>Biography of the author</description>
+                    <persistence type="property"/>
+                </attribute>
+            </attributes>
+        </itemtype>
 
-				<attribute qualifier="media" type="Media">
-					<persistence type="property"/>
-				</attribute>
+        <!-- AuthorBooksViewCount Item -->
+        <itemtype generate="true" code="AuthorBooksViewCount" autocreate="true">
+            <deployment table="AuthorBooksViewCount" typecode="30003"/>
+            <attributes>
+                <attribute qualifier="author" type="Author">
+                    <description>Related author</description>
+                    <persistence type="property"/>
+                    <modifiers read="true" write="true" search="true" optional="false"/>
+                </attribute>
+                <attribute qualifier="viewCount" type="java.lang.Integer">
+                    <description>How many times the author's books were viewed</description>
+                    <persistence type="property"/>
+                    <modifiers read="true" write="true" search="true" optional="true"/>
+                </attribute>
+            </attributes>
+        </itemtype>
 
-			</attributes>
-		</itemtype>
--->
-	</itemtypes>
+        <!-- PopularAuthor Item -->
+        <itemtype generate="true" code="PopularAuthor" autocreate="true">
+            <deployment table="PopularAuthor" typecode="30004"/>
+            <attributes>
+                <attribute qualifier="author" type="Author">
+                    <description>Related author</description>
+                    <persistence type="property"/>
+                    <modifiers read="true" write="true" search="true" optional="false"/>
+                </attribute>
+                <attribute qualifier="viewCount" type="java.lang.Integer">
+                    <description>Number of views in the last week</description>
+                    <persistence type="property"/>
+                    <modifiers read="true" write="true" search="true" optional="true"/>
+                </attribute>
+                <attribute qualifier="recordDate" type="java.util.Date">
+                    <description>Date of record (for tracking when this snapshot was taken)</description>
+                    <persistence type="property"/>
+                    <modifiers read="true" write="true" search="true" optional="true"/>
+                </attribute>
+            </attributes>
+        </itemtype>
+
+        <!-- PopularAuthorsCronJob Item -->
+        <itemtype generate="true" code="PopularAuthorsCronJob" autocreate="true" extends="CronJob">
+            <deployment table="PopularAuthorsCronJob" typecode="30050"/>
+        </itemtype>
+
+
+
+        <!-- Book Item -->
+        <itemtype generate="true" code="Book" autocreate="true">
+            <deployment table="Books" typecode="30001"/>
+            <attributes>
+                <attribute qualifier="title" type="java.lang.String">
+                    <description>Title of the book</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="isbn" type="java.lang.String">
+                    <description>ISBN code</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="pageCount" type="java.lang.Integer">
+                    <description>Number of pages</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="publisher" type="java.lang.String">
+                    <description>Publisher of the book</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="genre" type="BookGenre">
+                    <description>Genre of the book</description>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="publicationDate" type="java.util.Date">
+                    <description>Publication date of the book</description>
+                    <persistence type="property"/>
+                </attribute>
+            </attributes>
+        </itemtype>
+    </itemtypes>
+
 </items>
